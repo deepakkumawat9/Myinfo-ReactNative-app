@@ -27,7 +27,6 @@ const HomeScreen: React.FC = () => {
 
     const loadNotes = async () => {
         const storedNotes = await getNotes();
-
         const reversedNotes = storedNotes.reverse();
 
         setNotes(reversedNotes);
@@ -87,7 +86,10 @@ const HomeScreen: React.FC = () => {
 };
 
 const styles = StyleSheet.create({
-    container: { flex: 1, padding: 16 },
+    container: {
+        flex: 1,
+        padding: 16
+    },
 });
 
 export default HomeScreen;

@@ -6,10 +6,8 @@ const NOTES_KEY = '@notes';
 export const getNotes = async (): Promise<Note[]> => {
     try {
         const jsonValue = await AsyncStorage.getItem(NOTES_KEY);
-        console.log("Stored Notes Raw:", jsonValue);
         return jsonValue != null ? JSON.parse(jsonValue) : [];
     } catch (e) {
-        console.error('Error reading notes', e);
         return [];
     }
 };
@@ -30,4 +28,5 @@ export interface Note {
     description: string;
     createdAt: number;
     updatedAt?: number;
+    image?: string;
 }
