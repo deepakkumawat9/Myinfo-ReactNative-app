@@ -76,8 +76,6 @@ const AddEditScreen = () => {
                 if (asset.base64) {
                     const base64Uri = `data:image/jpeg;base64,${asset.base64}`;
                     setImage(base64Uri);
-                } else {
-                    console.log('No base64 found in asset');
                 }
             }
         });

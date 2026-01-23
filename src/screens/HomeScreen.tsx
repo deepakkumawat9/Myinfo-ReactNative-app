@@ -1,10 +1,12 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { View, Text, Button, FlatList, StyleSheet, Alert } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useIsFocused } from '@react-navigation/native';
 import { getNotes, saveNotes, Note } from '../utils/storage';
 import NoteItem from '../components/NoteItem';
+import FullImageViewer from '../components/FullImageViewer';
+import { FullImageViewerRef } from '../components/FullImageViewer';
 
 type RootStackParamList = {
     Home: undefined;
@@ -14,10 +16,15 @@ type RootStackParamList = {
 type Props = {
     navigation: NativeStackNavigationProp<RootStackParamList>;
 };
+
+
+
 const HomeScreen: React.FC = () => {
+    const imageViewerRef = useRef<FullImageViewerRef>(null);
     const [notes, setNotes] = useState<Note[]>([]);
     const navigation = useNavigation();
     const isFocused = useIsFocused();
+
 
     useEffect(() => {
         if (isFocused) {
@@ -49,7 +56,6 @@ const HomeScreen: React.FC = () => {
                         const newNotes = notes.filter(note => note.id !== id);
                         setNotes(newNotes);
                         await saveNotes(newNotes);
-                        Alert.alert("Success", "Note deleted successfully");
                     },
                 },
             ],
@@ -60,11 +66,10 @@ const HomeScreen: React.FC = () => {
 
     return (
         <View style={styles.container}>
-
+            <FullImageViewer ref={imageViewerRef} />
             <Button
                 title="Add New Note"
                 onPress={() => {
-                    console.log("Navigating to AddEdit");
                     navigation.navigate('AddEdit', { note: null });
                 }}
             />
@@ -76,6 +81,9 @@ const HomeScreen: React.FC = () => {
                         note={item}
                         onEdit={() => navigation.navigate('AddEdit', { note: item })}
                         onDelete={deleteNote}
+                        onImagePress={(uri: string) => {
+                            imageViewerRef.current?.show(uri);
+                        }}
                     />
                 )}
                 extraData={notes}
